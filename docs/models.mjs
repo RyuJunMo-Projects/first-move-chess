@@ -117,7 +117,10 @@ function makePiece(type) {
       const angle = merlon * TAU / 6;
       const point = (radius, height, shift) => [radius * Math.cos(angle + shift), height, radius * Math.sin(angle + shift)];
       const vertices = [point(.385, 1.45, -.25), point(.385, 1.45, .25), point(.26, 1.45, .25), point(.26, 1.45, -.25), point(.38, 1.67, -.235), point(.38, 1.67, .235), point(.265, 1.67, .235), point(.265, 1.67, -.235)];
-      for (const [a, b, c, d] of [[0, 4, 5, 1], [4, 7, 6, 5], [1, 5, 6, 2], [2, 6, 7, 3], [3, 7, 4, 0]]) triangle(mesh, vertices[a], vertices[b], vertices[c]), triangle(mesh, vertices[a], vertices[c], vertices[d]);
+      for (const [a, b, c, d] of [[0, 4, 5, 1], [4, 7, 6, 5], [1, 5, 6, 2], [2, 6, 7, 3], [3, 7, 4, 0]]) {
+        triangle(mesh, vertices[a], vertices[b], vertices[c]);
+        triangle(mesh, vertices[a], vertices[c], vertices[d]);
+      }
     }
   } else {
     lathe(mesh, [...foot, [.31, .37], [.28, .44], [.23, .58], [.17, .86], [.16, 1.1], [.2, 1.27], [.27, 1.36], [.32, 1.39], [.32, 1.44], [.285, 1.49], [.245, 1.51], [.26, 1.55], [.28, 1.58], [.275, 1.62], [0, 1.64]]);

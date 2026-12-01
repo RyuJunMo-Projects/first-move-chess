@@ -83,6 +83,7 @@ function renderBoard() {
     }
     const target = targets.get(square);
     const isSelected = selected === square;
+    button.classList.toggle('is-practice', square === practiceSquare);
     button.classList.toggle('is-selected', isSelected);
     button.classList.toggle('is-last', lastMove?.includes(square) ?? false);
     button.classList.toggle('is-target', !!target && !target.capture);
@@ -162,30 +163,30 @@ function loadLesson(id) {
   byId('lesson-glyph').textContent = piece.glyph;
   byId('lesson-description').textContent = lesson.description;
   byId('lesson-goal').textContent = lesson.goal;
-  setStatus(`${practiceSquare}의 ${piece.name}이 선택되어 있어요.`);
+  setStatus(`선택된 기물 · ${piece.name} (${practiceSquare})`);
   renderProgress();
 }
 
 function selectPracticePiece() {
   selected = practiceSquare;
   renderBoard();
-  setStatus(`${selected}의 ${pieces[state.board[selected][1]].name}이 선택되었어요.`);
+  setStatus(`선택된 기물 · ${pieces[state.board[selected][1]].name} (${selected})`);
 }
 
 function finishMove(from, move, promotion) {
-  const captured = move.capture ? pieces[state.board[move.capture][1]].name : null;
+  const captured = move.capture ? state.board[move.capture] : null;
   state = applyMove(state, from, move, promotion);
   lastMove = [from, move.to];
   [selected, practiceSquare, tabSquare] = [move.to, move.to, move.to];
   renderBoard();
   if (currentLesson === 'p' && from === 'e2' && move.to === 'e4') pawnAdvanced = true;
-  const goalReached = move.to === lessons[currentLesson].target && (currentLesson !== 'p' || (pawnAdvanced && captured === '폰'));
+  const goalReached = move.to === lessons[currentLesson].target && (currentLesson !== 'p' || (pawnAdvanced && captured === 'bp'));
   if (goalReached && !exerciseComplete) {
     exerciseComplete = true;
     completed.add(currentLesson);
     try { localStorage.setItem(storageKey, JSON.stringify([...completed])); } catch { /* Keep session progress. */ }
     renderProgress();
-    const result = captured ? `검은 ${captured}을(를) 잡았어요.` : move.special === 'castle' ? '킹과 룩이 함께 움직였어요.' : promotion ? `${pieces[promotion].name}(으)로 바뀌었어요.` : '킹이 안전한 칸으로 움직였어요.';
+    const result = captured ? '검은 기물을 잡았어요.' : move.special === 'castle' ? '킹과 룩이 함께 움직였어요.' : promotion ? `새 기물 · ${pieces[promotion].name}` : '킹이 안전한 칸으로 움직였어요.';
     setStatus(`목표 달성! ${result}`, 'success');
     return;
   }
@@ -194,7 +195,7 @@ function finishMove(from, move, promotion) {
   } else if (captured && !exerciseComplete) {
     setStatus(`${move.to}의 기물을 잡았어요. 처음부터 버튼으로 목표에 다시 도전할 수 있어요.`);
   } else {
-    setStatus(`${from}에서 ${move.to}(으)로 이동했어요.`);
+    setStatus(`${from}에서 ${move.to}까지 이동했어요.`);
   }
 }
 

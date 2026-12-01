@@ -65,7 +65,7 @@ nav a:hover, nav a:focus-visible { color: var(--purple); }
 .live-dot { display: inline-block; width: .5rem; height: .5rem; margin-right: .45rem; background: #7258b1; border-radius: 50%; vertical-align: .08rem; }
 .quiet { border: 0; background: transparent; padding: .32rem .18rem; color: var(--purple-dark); font-size: .84rem; font-weight: 750; }
 .quiet:hover { text-decoration: underline; }
-.board { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); aspect-ratio: 1; border-radius: .53rem; overflow: hidden; touch-action: none; user-select: none; }
+.board { display: grid; grid-template: repeat(8, minmax(0, 1fr)) / repeat(8, minmax(0, 1fr)); aspect-ratio: 1; border-radius: .53rem; overflow: hidden; touch-action: manipulation; user-select: none; }
 .square { position: relative; display: grid; place-items: center; border: 0; min-width: 0; padding: 0; color: #4e4167; background: var(--light-square); isolation: isolate; }
 .square.is-dark { background: var(--dark-square); color: #2b223d; }
 .square.is-last { background: #d9c9a7; }
@@ -73,7 +73,7 @@ nav a:hover, nav a:focus-visible { color: var(--purple); }
 .square.is-selected { background: #b59be3; box-shadow: inset 0 0 0 2px #6b4bb3; }
 .square.is-selected.is-dark { background: #a289ce; }
 .square:focus-visible { z-index: 1; outline-offset: -4px; }
-.square:has(.our-piece) { cursor: grab; }
+.square.is-practice { cursor: grab; touch-action: none; }
 .square.is-target::after, .square.is-capture::after { content: ''; position: absolute; border-radius: 50%; pointer-events: none; }
 .square.is-target::after { width: 24%; aspect-ratio: 1; background: #4c3766a6; }
 .square.is-capture::after { width: 92%; aspect-ratio: 1; border: clamp(2px, .28vw, 4px) solid #60468fa8; }
@@ -143,7 +143,7 @@ nav a:hover, nav a:focus-visible { color: var(--purple); }
 .setup-card { padding: 1.2rem; }
 .setup-card > h3 { font-size: 1.3rem; letter-spacing: -.06em; }
 .setup-card > p { color: var(--muted); word-break: keep-all; margin: .3rem 0 .85rem; }
-.setup-board { margin-inline: auto; width: min(100%, 17rem); display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; border-radius: .4rem; overflow: hidden; }
+.setup-board { margin-inline: auto; width: min(100%, 17rem); display: grid; grid-template: repeat(8, minmax(0, 1fr)) / repeat(8, minmax(0, 1fr)); aspect-ratio: 1; border-radius: .4rem; overflow: hidden; }
 .setup-board .board-piece { font-size: clamp(1rem, 3.25vw, 1.65rem); }
 .setup-card > .setup-caption { text-align: center; font-size: .83rem; margin: .6rem 0 0; }
 .rule-list { display: grid; gap: .55rem; }
