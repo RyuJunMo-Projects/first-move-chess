@@ -57,6 +57,29 @@ nav a:hover, nav a:focus-visible { color: var(--purple); }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem 4rem; margin-bottom: 1.75rem; }
 .section-heading h2 { font-size: clamp(2.15rem, 4.35vw, 3.55rem); line-height: 1.16; letter-spacing: -.085em; font-weight: 850; word-break: keep-all; }
 .section-heading > p { max-width: 23.5rem; color: var(--muted); word-break: keep-all; }
+.equipment-band { border-top: 1px solid var(--line); }
+.equipment-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
+.equipment-card { overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: 1rem; }
+.equipment-visual { display: flex; align-items: center; justify-content: center; min-height: 8.75rem; background: #eee8f4; border-bottom: 1px solid var(--line); }
+.equipment-board {
+  width: 5.9rem;
+  aspect-ratio: 1;
+  border: .27rem solid #403451;
+  border-radius: .35rem;
+  background: conic-gradient(#927eae 25%, #fbf6ff 0 50%, #927eae 0 75%, #fbf6ff 0) 0 0 / 25% 25%;
+  box-shadow: 0 .35rem .65rem #39274a24;
+}
+.equipment-pieces { gap: .3rem; color: #403451; font: 3.5rem/1 'Segoe UI Symbol', 'DejaVu Sans', serif; }
+.equipment-pieces span:nth-child(2) { color: #fff9ee; -webkit-text-stroke: 1px #403451; }
+.equipment-clock { position: relative; display: flex; gap: .3rem; background: #403451; padding: .48rem; border-radius: .5rem; box-shadow: 0 .35rem .65rem #39274a24; }
+.equipment-clock::before, .equipment-clock::after { content: ''; position: absolute; bottom: 100%; left: .65rem; width: 2.8rem; height: .38rem; background: #695582; border-radius: .21rem .21rem 0 0; }
+.equipment-clock::after { left: auto; right: .65rem; height: .24rem; }
+.equipment-clock span { padding: .2rem .37rem; border-radius: .17rem; background: #f4edff; color: #2e233b; font: 700 1.11rem/1.25 ui-monospace, 'Consolas', monospace; }
+.equipment-clock span:last-child { background: #ddd2ec; }
+.equipment-copy { padding: 1rem 1.15rem 1.2rem; }
+.equipment-copy h3 { margin-bottom: .35rem; font-size: 1.3rem; letter-spacing: -.055em; }
+.equipment-copy p { color: var(--muted); word-break: keep-all; }
+.equipment-copy b { color: var(--purple-dark); }
 .practice-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); gap: 1.15rem; align-items: start; }
 .board-card, .lesson-panel, .gallery-panel, .setup-card, .rule-list details { background: var(--white); border: 1px solid var(--line); border-radius: 1rem; }
 .board-card { padding: clamp(.7rem, 2vw, 1.25rem); }
@@ -165,7 +188,7 @@ dialog h2 { font-size: 1.35rem; margin-bottom: .8rem; }
   .hero { gap: 1.4rem; }
   .hero h1 { font-size: clamp(3.35rem, 8vw, 4.9rem); }
   .hero-figure img { aspect-ratio: 1.1; }
-  .practice-grid, .gallery { gap: .75rem; }
+  .equipment-grid, .practice-grid, .gallery { gap: .75rem; }
   .lesson-panel, .gallery-panel { padding: .85rem; }
   .piece-option { font-size: .73rem; min-height: 3.65rem; }
   .piece-option .glyph { font-size: 1.6rem; }
@@ -174,11 +197,11 @@ dialog h2 { font-size: 1.35rem; margin-bottom: .8rem; }
 @media (max-width: 640px) {
   [id] { scroll-margin-top: 4.5rem; }
   .header-inner { min-height: 3.55rem; gap: .7rem; }
-  nav { gap: .8rem; }
+  nav { gap: clamp(.4rem, 2.1vw, .8rem); }
   nav a { font-size: .81rem; }
   .brand { gap: .38rem; font-size: 1.01rem; }
   .brand-mark { width: 1.65rem; height: 1.65rem; font-size: 1.22rem; }
-  .hero, .practice-grid, .gallery, .rules-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero, .equipment-grid, .practice-grid, .gallery, .rules-grid { grid-template-columns: minmax(0, 1fr); }
   .hero h1 { margin-block: .65rem 1.05rem; }
   .hero-intro { margin-bottom: 1.1rem; }
   .hero-copy { padding-block: 0; }
